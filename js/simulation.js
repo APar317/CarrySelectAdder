@@ -412,24 +412,35 @@
     const sIn = $('tFaSumInput');
     const mIn = $('tMuxInput');
     const rst = $('resetTimingBtn');
-    function applyTiming() {
+
+    function recomputeWithTiming() {
+      const wasFinal = state.traceIndex === state.trace.length - 1;
+      state.csa = global.AdderEngine.simulateCSA(state.aBin, state.bBin, state.cin, state.csa.blockSizes, state.timing);
+      state.rca = global.AdderEngine.simulateRCA(state.aBin, state.bBin, state.cin, state.timing);
+      state.opt = global.AdderOptimization.optimizeBlockSizes(state.width, state.timing, state.csa.blockSizes);
+      state.trace = buildTrace(state.csa);
+      if (wasFinal) {
+        state.traceIndex = state.trace.length - 1;
+      }
+      render();
+    }
+
+    function applyTimingFromInputs() {
       state.timing = global.AdderEngine.sanitizeTiming({
         tFaCarry: cIn ? cIn.value : 2,
         tFaSum: sIn ? sIn.value : 3,
         tMux: mIn ? mIn.value : 1
       });
-      state.csa = global.AdderEngine.simulateCSA(state.aBin, state.bBin, state.cin, state.csa.blockSizes, state.timing);
-      state.rca = global.AdderEngine.simulateRCA(state.aBin, state.bBin, state.cin, state.timing);
-      state.opt = global.AdderOptimization.optimizeBlockSizes(state.width, state.timing, state.csa.blockSizes);
-      render();
+      recomputeWithTiming();
     }
-    if (cIn) cIn.addEventListener('change', applyTiming);
-    if (sIn) sIn.addEventListener('change', applyTiming);
-    if (mIn) mIn.addEventListener('change', applyTiming);
+
+    if (cIn) cIn.addEventListener('change', applyTimingFromInputs);
+    if (sIn) sIn.addEventListener('change', applyTimingFromInputs);
+    if (mIn) mIn.addEventListener('change', applyTimingFromInputs);
     if (rst) {
       rst.addEventListener('click', () => {
         state.timing = { ...global.AdderEngine.DEFAULT_TIMING };
-        applyTiming();
+        recomputeWithTiming();
       });
     }
   }
