@@ -4,7 +4,8 @@ An interactive educational Virtual Lab for **Problem 5: Carry Select Adder**, bu
 
 ## Live Demo
 
-- **Hosted VLab (Vercel):** `<Add your deployed Vercel URL here, e.g. https://carry-select-adder-vlab.vercel.app>`
+- **Hosted VLab (Vercel):** [https://aaa-sage-one.vercel.app/](https://aaa-sage-one.vercel.app/)
+- **Direct Simulation Link:** [https://aaa-sage-one.vercel.app/simulation.html](https://aaa-sage-one.vercel.app/simulation.html)
 
 ## Team & Attribution
 
