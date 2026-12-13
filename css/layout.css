@@ -1,0 +1,610 @@
+/* ==========================================================================
+   DEI Virtual Labs Layout & Centralized Typography System
+   Matches https://ml-dei.vlabs.ac.in/exp/decision-trees/ layout & palette
+   ========================================================================== */
+
+:root {
+  /* Color Palette (DEI Virtual Labs) */
+  --vl-primary-blue: #438DBD;
+  --vl-heading-blue: #2c99ce;
+  --vl-link-blue: #337ab7;
+  --vl-btn-blue: #288ec8;
+  --vl-active-orange: #F47721;
+  --vl-sidebar-text: #425D76;
+  --vl-main-text: #222222;
+  --vl-muted-text: #555555;
+  --vl-light-grey: #EEEEEE;
+  --vl-border-grey: #e2e8f0;
+  --vl-white: #FFFFFF;
+  --vl-footer-bg: #111111;
+  --vl-footer-bar: #212121;
+  --vl-footer-text: #FFFFFF;
+  --vl-accent-cyan: #3ec1d5;
+
+  /* Educational Signal Legend Colors */
+  --sig-blue: #2b7bba;
+  --sig-orange: #F47721;
+  --sig-green: #1e8743;
+  --sig-grey: #6b7280;
+  --sig-red: #c92a2a;
+
+  /* Centralized Typography System */
+  --font-family-sans: 'Inter', 'Open Sans', 'Segoe UI', Arial, sans-serif;
+  --font-family-mono: 'Consolas', 'Courier New', monospace;
+  --font-h1: 31px;
+  --font-h2: 26px;
+  --font-h3: 21px;
+  --font-body: 17px;
+  --font-nav: 17px;
+  --font-procedure: 17px;
+  --font-sim-explain: 16.5px;
+  --font-quiz-q: 17.5px;
+  --font-quiz-opt: 16.5px;
+  --font-code: 15.5px;
+  --font-small: 14.5px;
+  --line-height-body: 1.62;
+  --line-height-heading: 1.3;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--vl-white);
+  color: var(--vl-main-text);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-body);
+  line-height: var(--line-height-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.vlabs-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--vl-active-orange);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.vlabs-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--vl-white);
+  border-bottom: 8px solid #ff6600;
+}
+
+.vlabs-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92px;
+  padding: 6px 16px 6px 0;
+}
+
+.vlabs-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-toggler {
+  background: transparent;
+  border: none;
+  padding: 16px 26px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #555555;
+  transition: background-color 0.2s ease;
+}
+
+.navbar-toggler:hover {
+  background-color: #f5f5f5;
+}
+
+.navbar-toggler-icon {
+  display: inline-block;
+  width: 24px;
+  height: 18px;
+  position: relative;
+}
+
+.navbar-toggler-icon span,
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #777777;
+  border-radius: 1px;
+}
+
+.navbar-toggler-icon::before { top: 0; }
+.navbar-toggler-icon span { top: 8px; }
+.navbar-toggler-icon::after { bottom: 0; }
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 4px 12px;
+}
+
+.vlabs-logo {
+  height: 74px;
+  width: auto;
+  display: block;
+}
+
+.vlabs-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.svc-rating-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 34px;
+}
+
+.header-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.header-star {
+  width: 23px;
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v-button {
+  border: none;
+  color: var(--vl-white);
+  background-color: #288ec8;
+  text-align: center;
+  font-size: 16.5px;
+  font-family: var(--font-family-sans);
+  font-weight: 400;
+  border-radius: 1em;
+  padding: 0.6em 1.25em;
+  margin: 0 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.v-button:hover {
+  background-color: #2074a6;
+}
+
+.v-button:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Main Page Wrapper & Breadcrumbs ---------- */
+.vlabs-page-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--vl-white);
+}
+
+.breadcrumbs {
+  padding: 18px 28px 14px 28px;
+  font-size: 18px;
+  color: var(--vl-link-blue);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.breadcrumbs a {
+  color: var(--vl-link-blue);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs a.underline-crumb {
+  text-decoration: underline;
+}
+
+.breadcrumbs .crumb-sep {
+  color: var(--vl-link-blue);
+  font-size: 17px;
+  margin: 0 2px;
+}
+
+.vlabs-body-row {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* ---------- Left Navigation Sidebar ---------- */
+.sidebar {
+  width: 200px;
+  min-width: 200px;
+  flex-shrink: 0;
+  border-right: 1px solid #e8e8e8;
+  padding: 8px 18px 28px 26px;
+  background-color: var(--vl-white);
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--font-nav);
+  font-weight: 700;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 8px 8px;
+  color: var(--vl-sidebar-text);
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  border-radius: 4px;
+  line-height: 1.4;
+}
+
+.nav-menu a:hover {
+  color: var(--vl-primary-blue);
+  background-color: #f6fafe;
+}
+
+.nav-menu a.current-item {
+  color: var(--vl-active-orange);
+}
+
+/* ---------- Right Content Area ---------- */
+.vlabs-page-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  padding: 12px 48px 48px 48px;
+  background-color: var(--vl-white);
+}
+
+.exp-title-header {
+  text-align: center;
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--vl-light-grey);
+}
+
+.exp-title-header h1 {
+  margin: 0;
+  font-size: var(--font-h1);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  color: var(--vl-heading-blue);
+  padding: 0;
+}
+
+/* ---------- Popup Navigation Drawer / Modal ---------- */
+.nav-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.nav-drawer-backdrop.open {
+  display: flex;
+}
+
+.nav-drawer-dialog {
+  background: var(--vl-white);
+  width: 100%;
+  max-width: 380px;
+  max-height: 88vh;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.nav-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--vl-border-grey);
+}
+
+.nav-drawer-header .vlabs-logo {
+  height: 40px;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #666666;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.modal-close-btn:hover {
+  color: #111111;
+}
+
+.nav-drawer-body {
+  padding: 16px 24px;
+  overflow-y: auto;
+  text-align: center;
+}
+
+/* ---------- Shared Modal for Rate Me & Report a Bug ---------- */
+.vl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.vl-modal-backdrop.open {
+  display: flex;
+}
+
+.vl-modal-card {
+  background: var(--vl-white);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.vl-modal-head {
+  padding: 14px 20px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid var(--vl-border-grey);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vl-modal-head h3 {
+  margin: 0;
+  padding: 0;
+  color: var(--vl-primary-blue);
+  font-size: var(--font-h3);
+  font-weight: 700;
+}
+
+.vl-modal-body {
+  padding: 20px;
+  font-family: var(--font-family-sans);
+  font-size: 15.5px;
+}
+
+/* ---------- Footer ---------- */
+.vlabs-footer {
+  background-color: var(--vl-footer-bg);
+  color: var(--vl-footer-text);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-small);
+  margin-top: auto;
+}
+
+.vlabs-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 22px 48px 20px 48px;
+}
+
+.vlabs-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vlabs-footer-sect-name {
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--vl-white);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #555555;
+  position: relative;
+}
+
+.vlabs-footer-sect-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 22%;
+  height: 2px;
+  background-color: var(--vl-accent-cyan);
+}
+
+.vlabs-footer-col a {
+  color: #f1f1f1;
+  text-decoration: none;
+  line-height: 1.55;
+}
+
+.vlabs-footer-col a:hover {
+  text-decoration: underline;
+  color: var(--vl-accent-cyan);
+}
+
+.vlabs-footer-col span {
+  color: #f1f1f1;
+  line-height: 1.55;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.social-links a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+  text-decoration: none;
+}
+
+.social-links svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.vlabs-footer-bottom {
+  background-color: var(--vl-footer-bar);
+  text-align: center;
+  padding: 9px 16px;
+  font-family: var(--font-family-sans);
+  font-size: 14px;
+  color: #cccccc;
+}
+
+.vlabs-footer-bottom a {
+  color: #2980f2;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vlabs-footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive Rules ---------- */
+@media (max-width: 960px) {
+  .vlabs-page-content {
+    padding: 8px 24px 32px 24px;
+  }
+
+  .vlabs-footer-cols {
+    padding: 20px 24px;
+    gap: 22px;
+  }
+
+  .svc-rating-display {
+    margin-right: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .vlabs-navbar {
+    min-height: 66px;
+    flex-wrap: wrap;
+    padding: 6px 10px 6px 4px;
+    gap: 6px;
+  }
+
+  .vlabs-logo {
+    height: 46px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .breadcrumbs {
+    font-size: 15px;
+    padding: 12px 16px 8px 16px;
+  }
+
+  .vlabs-page-content {
+    padding: 8px 16px 28px 16px;
+  }
+
+  .exp-title-header h1 {
+    font-size: 25px;
+  }
+
+  .vlabs-header-right .svc-rating-display {
+    display: none;
+  }
+
+  .vlabs-footer-cols {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vlabs-logo {
+    height: 38px;
+  }
+
+  .v-button {
+    font-size: 13px;
+    padding: 0.4em 0.78em;
+    margin: 0 2px;
+  }
+
+  .vlabs-header-right {
+    gap: 4px;
+  }
+
+  .navbar-toggler {
+    padding: 8px 10px;
+  }
+}

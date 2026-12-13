@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theory | Carry Select Adder - Virtual Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="vlabs-page">
+  <header class="vlabs-header">
+    <nav class="vlabs-navbar" aria-label="Main header navigation">
+      <div class="vlabs-header-left">
+        <button class="navbar-toggler" id="sidebarToggleBtn" type="button" aria-label="Toggle Navigation Menu">
+          <span class="navbar-toggler-icon"><span></span></span>
+        </button>
+        <a href="https://vlab.co.in" class="navbar-brand" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/images/vlabs-color-small-moe.jpg" alt="Virtual Labs Logo" class="vlabs-logo">
+        </a>
+      </div>
+      <div class="vlabs-header-right">
+        <div class="svc-rating-display" id="headerStarsDisplay"></div>
+        <button type="button" class="v-button" id="rateMeBtn">Rate Me</button>
+        <button type="button" class="v-button" id="reportBugBtn">Report a Bug</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="nav-drawer-backdrop" id="popupMenu">
+    <div class="nav-drawer-dialog">
+      <div class="nav-drawer-header">
+        <img src="./assets/images/vlabs-color-small-moe.jpg" alt="Virtual Labs Logo" class="vlabs-logo">
+        <button type="button" class="modal-close-btn" id="closeDrawerBtn" aria-label="Close Menu">&times;</button>
+      </div>
+      <div class="nav-drawer-body nav-menu">
+        <a href="index.html">Aim</a>
+        <a href="theory.html" class="current-item">Theory</a>
+        <a href="pretest.html">Pretest</a>
+        <a href="procedure.html">Procedure</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="posttest.html">Posttest</a>
+        <a href="references.html">References</a>
+        <a href="contributors.html">Contributors</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="vlabs-page-main">
+    <div class="breadcrumbs">
+      <a href="http://vlab.co.in/broad-area-computer-science-and-engineering" target="_blank" rel="noopener noreferrer">Computer Science and Engineering</a>
+      <span class="crumb-sep">&rsaquo;</span>
+      <a href="index.html" class="underline-crumb">Computer Architecture Virtual Laboratory</a>
+      <span class="crumb-sep">&rsaquo;</span>
+      <a href="index.html">Experiments</a>
+    </div>
+
+    <div class="vlabs-body-row">
+      <aside class="sidebar" aria-label="Experiment Navigation">
+        <nav class="nav-menu">
+          <a href="index.html">Aim</a>
+          <a href="theory.html" class="current-item">Theory</a>
+          <a href="pretest.html">Pretest</a>
+          <a href="procedure.html">Procedure</a>
+          <a href="simulation.html">Simulation</a>
+          <a href="posttest.html">Posttest</a>
+          <a href="references.html">References</a>
+          <a href="contributors.html">Contributors</a>
+          <a href="feedback.html">Feedback</a>
+        </nav>
+      </aside>
+
+      <section class="vlabs-page-content markdown-body">
+        <div class="exp-title-header">
+          <h1>Carry Select Adder</h1>
+        </div>
+
+        <!-- 4.1 -->
+        <h2 class="section-heading">4.1 Introduction to Binary Addition</h2>
+        <p>
+          Every computer performs arithmetic using only two symbols: <strong>0</strong> and <strong>1</strong>. These digits are called <strong>binary digits</strong> (or <strong>bits</strong>). Adding binary numbers works just like adding decimal numbers from right to left, column by column.
+        </p>
+        <p>
+          In decimal addition, whenever a column sum reaches 10 or more, we write down the unit digit and pass a <strong>carry</strong> to the next column on the left. In binary (base 2), the same happens whenever a column sum reaches <strong>2</strong> (written <code class="vl-code">10<sub>2</sub></code>) or <strong>3</strong> (written <code class="vl-code">11<sub>2</sub></code>).
+        </p>
+        <div class="vl-table-wrap" style="max-width:520px;">
+          <table class="vl-table">
+            <thead>
+              <tr><th>Single-Bit Addition</th><th>Sum Bit</th><th>Carry to Next Column</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="vl-code">0 + 0</code></td><td><strong>0</strong></td><td>0</td></tr>
+              <tr><td><code class="vl-code">0 + 1</code></td><td><strong>1</strong></td><td>0</td></tr>
+              <tr><td><code class="vl-code">1 + 0</code></td><td><strong>1</strong></td><td>0</td></tr>
+              <tr><td><code class="vl-code">1 + 1</code></td><td><strong>0</strong></td><td><strong>1</strong> (since 1 + 1 = 2 = 10<sub>2</sub>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">Simple 4-Bit Addition Example</h3>
+        <p>Let us add <code class="vl-code">A = 1011<sub>2</sub></code> (11 in decimal) and <code class="vl-code">B = 0110<sub>2</sub></code> (6 in decimal) from right (least significant bit, LSB) to left (most significant bit, MSB):</p>
+        <div class="worked-example-box">
+          <div class="mono-block">  Carry:    1  1  1  0   &larr; Carry moves right-to-left
+  A    =    1  0  1  1   (Decimal: 11)
++ B    =    0  1  1  0   (Decimal:  6)
+----------------------
+  Sum  = 1  0  0  0  1   (Decimal: 17 = 16 + 1)
+         ^
+         Final Carry-out = 1, 4-bit Sum = 0001</div>
+        </div>
+
+        <!-- 4.2 -->
+        <h2 class="section-heading">4.2 Ripple Carry Adder (RCA)</h2>
+        <p>
+          A <strong>Ripple Carry Adder (RCA)</strong> is the simplest multi-bit adder circuit. It places <em>N</em> identical 1-bit <strong>Full Adders</strong> in a chain, one for each bit position from bit 0 (rightmost) to bit <em>N - 1</em> (leftmost).
+        </p>
+        <p>
+          In an RCA, the carry-out (<code class="vl-code">C<sub>out</sub></code>) produced by stage <em>i</em> feeds directly into the carry-in (<code class="vl-code">C<sub>in</sub></code>) of stage <em>i + 1</em>. Because stage <em>i + 1</em> cannot produce its correct answer until stage <em>i</em> finishes computing its carry, the carry signal must <strong>ripple sequentially</strong> through every single bit stage. As a result, adding 32 bits takes roughly twice as long as adding 16 bits.
+        </p>
+
+        <div class="theory-diagram-card">
+          <svg viewBox="0 0 740 165" width="680" height="150" role="img" aria-label="4-bit Ripple Carry Adder Diagram">
+            <defs>
+              <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#2b7bba"/>
+              </marker>
+              <marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#F47721"/>
+              </marker>
+            </defs>
+            <g font-family="Inter, Open Sans, sans-serif" font-size="12" text-anchor="middle">
+              <rect x="70" y="45" width="110" height="65" rx="6" fill="#f0f8fd" stroke="#2b7bba" stroke-width="2"/>
+              <text x="125" y="75" font-weight="bold" fill="#1d3557">Full Adder 3</text>
+              <text x="125" y="93" fill="#555">(MSB)</text>
+
+              <rect x="230" y="45" width="110" height="65" rx="6" fill="#f0f8fd" stroke="#2b7bba" stroke-width="2"/>
+              <text x="285" y="75" font-weight="bold" fill="#1d3557">Full Adder 2</text>
+
+              <rect x="390" y="45" width="110" height="65" rx="6" fill="#f0f8fd" stroke="#2b7bba" stroke-width="2"/>
+              <text x="445" y="75" font-weight="bold" fill="#1d3557">Full Adder 1</text>
+
+              <rect x="550" y="45" width="110" height="65" rx="6" fill="#f0f8fd" stroke="#2b7bba" stroke-width="2"/>
+              <text x="605" y="75" font-weight="bold" fill="#1d3557">Full Adder 0</text>
+              <text x="605" y="93" fill="#555">(LSB)</text>
+
+              <line x1="105" y1="15" x2="105" y2="43" stroke="#2b7bba" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+              <line x1="145" y1="15" x2="145" y2="43" stroke="#2b7bba" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+              <text x="105" y="12">A3</text><text x="145" y="12">B3</text>
+
+              <line x1="265" y1="15" x2="265" y2="43" stroke="#2b7bba" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+              <line x1="305" y1="15" x2="305" y2="43" stroke="#2b7bba" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+              <text x="265" y="12">A2</text><text x="305" y="12">B2</text>
+
+              <line x1="425" y1="15" x2="425" y2="43" stroke="#2b7bba" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+              <line x1="465" y1="15" x2="465" y2="43" stroke="#2b7bba" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+              <text x="425" y="12">A1</text><text x="465" y="12">B1</text>
+
+              <line x1="585" y1="15" x2="585" y2="43" stroke="#2b7bba" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+              <line x1="625" y1="15" x2="625" y2="43" stroke="#2b7bba" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+              <text x="585" y="12">A0</text><text x="625" y="12">B0</text>
+
+              <line x1="710" y1="77" x2="663" y2="77" stroke="#F47721" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+              <text x="722" y="81" fill="#F47721" font-weight="bold">Cin</text>
+
+              <line x1="550" y1="77" x2="503" y2="77" stroke="#F47721" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+              <text x="526" y="70" fill="#F47721" font-size="11">C1</text>
+
+              <line x1="390" y1="77" x2="343" y2="77" stroke="#F47721" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+              <text x="366" y="70" fill="#F47721" font-size="11">C2</text>
+
+              <line x1="230" y1="77" x2="183" y2="77" stroke="#F47721" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+              <text x="206" y="70" fill="#F47721" font-size="11">C3</text>
+
+              <line x1="70" y1="77" x2="25" y2="77" stroke="#F47721" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+              <text x="20" y="67" fill="#F47721" font-weight="bold">Cout</text>
+
+              <line x1="125" y1="110" x2="125" y2="140" stroke="#2b7bba" stroke-width="2" marker-end="url(#arrowBlue)"/>
+              <text x="125" y="155" font-weight="bold">S3</text>
+              <line x1="285" y1="110" x2="285" y2="140" stroke="#2b7bba" stroke-width="2" marker-end="url(#arrowBlue)"/>
+              <text x="285" y="155" font-weight="bold">S2</text>
+              <line x1="445" y1="110" x2="445" y2="140" stroke="#2b7bba" stroke-width="2" marker-end="url(#arrowBlue)"/>
+              <text x="445" y="155" font-weight="bold">S1</text>
+              <line x1="605" y1="110" x2="605" y2="140" stroke="#2b7bba" stroke-width="2" marker-end="url(#arrowBlue)"/>
+              <text x="605" y="155" font-weight="bold">S0</text>
+            </g>
+          </svg>
+          <div class="theory-diagram-caption">Figure 1: 4-bit Ripple Carry Adder (RCA).</div>
+          <p class="theory-diagram-explain">
+            <strong>Explanation:</strong> Orange arrows show the carry signal traveling strictly one Full Adder at a time from right (FA0) to left (FA3). Full Adder 3 cannot finish until carries C1, C2, and C3 have rippled through all earlier stages.
+          </p>
+        </div>
+
+        <!-- 4.3 -->
+        <h2 class="section-heading">4.3 Carry Select Adder (CSA)</h2>
+        <p>
+          A <strong>Carry Select Adder (CSA)</strong> was introduced to eliminate the long waiting time of a Ripple Carry Adder. Instead of waiting passively for an incoming carry bit, the Carry Select Adder uses a clever observation: <strong>an incoming carry bit can only ever be 0 or 1!</strong>
+        </p>
+        <p>
+          Therefore, for every block after the first block, the circuit places <strong>two duplicate adder blocks side by side</strong> and calculates both answers <strong>in parallel</strong> while the previous block is still running:
+        </p>
+        <ul>
+          <li>One copy calculates the block's sum and carry-out assuming the incoming carry will be <strong>0</strong>.</li>
+          <li>The second copy calculates the block's sum and carry-out assuming the incoming carry will be <strong>1</strong>.</li>
+        </ul>
+        <p>
+          As soon as the actual carry arrives from the previous block, a fast switch called a <strong>2:1 Multiplexer (MUX)</strong> immediately selects whichever precomputed answer matches the true carry!
+        </p>
+
+        <!-- 4.4 -->
+        <h2 class="section-heading">4.4 Working Principle (Step by Step)</h2>
+        <ol>
+          <li><strong>Step 1 — Divide operands into blocks:</strong> Split the <em>N</em>-bit operands <em>A</em> and <em>B</em> into smaller bit groups (for example, four 4-bit blocks for a 16-bit adder).</li>
+          <li><strong>Step 2 — First block adds normally:</strong> Block 1 (the rightmost bits) already knows the external input carry <code class="vl-code">C<sub>in</sub></code> at the start, so it uses a single adder without duplication.</li>
+          <li><strong>Step 3 — Subsequent blocks compute two results in parallel:</strong> Every later block computes <em>Result A</em> (assuming <code class="vl-code">C<sub>in</sub> = 0</code>) and <em>Result B</em> (assuming <code class="vl-code">C<sub>in</sub> = 1</code>) simultaneously.</li>
+          <li><strong>Step 4 — Actual carry drives the multiplexer select line:</strong> The real carry-out from the previous block becomes the <code class="vl-code">Select</code> signal of the next block's multiplexer.</li>
+          <li><strong>Step 5 — Multiplexer selects the valid output:</strong> If <code class="vl-code">Select = 0</code>, Result A is chosen; if <code class="vl-code">Select = 1</code>, Result B is chosen. The unused result is discarded.</li>
+          <li><strong>Step 6 — Repeat until the final block:</strong> The selected carry-out feeds the next block's multiplexer until the final sum and final carry-out are obtained.</li>
+        </ol>
+
+        <div class="theory-diagram-card">
+          <svg viewBox="0 0 760 230" width="700" height="215" role="img" aria-label="Carry Select Adder Architecture Diagram">
+            <g font-family="Inter, Open Sans, sans-serif" font-size="12" text-anchor="middle">
+              <!-- Block 1 -->
+              <rect x="30" y="75" width="165" height="80" rx="8" fill="#fff4eb" stroke="#F47721" stroke-width="2.2"/>
+              <text x="112" y="102" font-weight="bold" fill="#9a3412">Block 1 (Normal RCA)</text>
+              <text x="112" y="121" fill="#333">Uses known Cin</text>
+              <text x="112" y="140" font-weight="bold" fill="#1e8743">Direct Sum[b1-1..0]</text>
+              <line x1="112" y1="35" x2="112" y2="73" stroke="#2b7bba" stroke-width="2" marker-end="url(#arrowBlue)"/>
+              <text x="112" y="25" font-weight="bold" fill="#2b7bba">A1, B1, Cin</text>
+
+              <!-- Carry from Block 1 to Block 2 MUX -->
+              <line x1="195" y1="115" x2="435" y2="115" stroke="#F47721" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+              <text x="275" y="106" font-weight="bold" fill="#F47721">Actual Carry-out (Select)</text>
+
+              <!-- Block 2 Parallel Paths -->
+              <rect x="285" y="22" width="145" height="58" rx="6" fill="#eef6fc" stroke="#2b7bba" stroke-width="2"/>
+              <text x="357" y="46" font-weight="bold" fill="#1d3557">Block 2 (Assume Cin=0)</text>
+              <text x="357" y="65" fill="#475569">Candidate Sum0, Cout0</text>
+
+              <rect x="285" y="150" width="145" height="58" rx="6" fill="#eef6fc" stroke="#2b7bba" stroke-width="2"/>
+              <text x="357" y="174" font-weight="bold" fill="#1d3557">Block 2 (Assume Cin=1)</text>
+              <text x="357" y="193" fill="#475569">Candidate Sum1, Cout1</text>
+
+              <!-- Wires to MUX -->
+              <line x1="430" y1="51" x2="480" y2="88" stroke="#2b7bba" stroke-width="2" marker-end="url(#arrowBlue)"/>
+              <line x1="430" y1="179" x2="480" y2="142" stroke="#2b7bba" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+              <!-- 2:1 MUX -->
+              <polygon points="482,72 548,88 548,142 482,158" fill="#edf9f0" stroke="#1e8743" stroke-width="2.2"/>
+              <text x="515" y="112" font-weight="bold" fill="#155724">2:1</text>
+              <text x="515" y="128" font-weight="bold" fill="#155724">MUX</text>
+
+              <!-- Output from MUX -->
+              <line x1="548" y1="115" x2="645" y2="115" stroke="#1e8743" stroke-width="2.5"/>
+              <text x="698" y="110" font-weight="bold" fill="#155724">Selected Sum</text>
+              <text x="698" y="128" font-weight="bold" fill="#F47721">&amp; Next Carry</text>
+            </g>
+          </svg>
+          <div class="theory-diagram-caption">Figure 2: Carry Select Adder parallel speculation and multiplexer selection.</div>
+          <p class="theory-diagram-explain">
+            <strong>Explanation:</strong> While Block 1 computes its result with the known <code class="vl-code">C<sub>in</sub></code>, Block 2 simultaneously prepares both <code class="vl-code">C<sub>in</sub>=0</code> and <code class="vl-code">C<sub>in</sub>=1</code> candidates in blue. Once Block 1's orange carry arrives at the green 2:1 MUX, the valid sum and carry-out are chosen in a single multiplexer step.
+          </p>
+        </div>
+
+        <h3 class="sub-heading">Worked Example (8-bit, Two 4-bit Blocks)</h3>
+        <div class="worked-example-box">
+          <div class="mono-block">A = 1011 0110 (182),   B = 0100 1101 (77),   Cin = 0
+
+Block 1 (Rightmost 4 bits):  0110 (6) + 1101 (13) + Cin=0 = 19
+  =&gt; Block 1 Sum = 0011,  Actual Carry-out = 1
+
+Block 2 (Leftmost 4 bits) runs BOTH cases in parallel BEFORE Block 1 finishes:
+  Case A (Assume Cin = 0): 1011 (11) + 0100 (4) + 0 = 15 =&gt; Sum0 = 1111, Cout0 = 0
+  Case B (Assume Cin = 1): 1011 (11) + 0100 (4) + 1 = 16 =&gt; Sum1 = 0000, Cout1 = 1
+
+MUX Selection: Actual Carry-out from Block 1 is 1 =&gt; MUX picks Case B (Sum1 = 0000, Cout = 1).
+Final Result: Cout = 1, Sum = 0000 0011 (Total = 256 + 3 = 259 = 182 + 77)</div>
+        </div>
+
+        <!-- 4.5 -->
+        <h2 class="section-heading">4.5 Full Adder</h2>
+        <p>
+          A <strong>Full Adder (FA)</strong> is the combinational building block inside every adder block. It takes three 1-bit inputs—<code class="vl-code">A</code>, <code class="vl-code">B</code>, and <code class="vl-code">C<sub>in</sub></code>—and outputs two 1-bit signals: <code class="vl-code">Sum</code> and <code class="vl-code">C<sub>out</sub></code>.
+        </p>
+        <div class="equation-box">
+          Sum = A &oplus; B &oplus; C<sub>in</sub><br>
+          C<sub>out</sub> = (A &middot; B) + (A &middot; C<sub>in</sub>) + (B &middot; C<sub>in</sub>)
+        </div>
+        <div class="vl-table-wrap">
+          <table class="vl-table">
+            <thead>
+              <tr><th>A</th><th>B</th><th>C<sub>in</sub></th><th>Sum</th><th>C<sub>out</sub></th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0 + 0 + 0 = 0</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0 + 0 + 1 = 1</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0 + 1 + 0 = 1</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0 + 1 + 1 = 2 (10<sub>2</sub>)</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1 + 0 + 0 = 1</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1 + 0 + 1 = 2 (10<sub>2</sub>)</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1 + 1 + 0 = 2 (10<sub>2</sub>)</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1 + 1 + 1 = 3 (11<sub>2</sub>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.6 -->
+        <h2 class="section-heading">4.6 Multiplexer (2:1 MUX)</h2>
+        <p>
+          A <strong>2:1 Multiplexer</strong> acts like an electronic railroad switch. It has two data inputs (<code class="vl-code">I<sub>0</sub></code> and <code class="vl-code">I<sub>1</sub></code>), one control input called <code class="vl-code">Select (S)</code>, and one output (<code class="vl-code">Y</code>).
+        </p>
+        <p>
+          In a Carry Select Adder, the actual carry-out from the previous block is connected to <code class="vl-code">S</code>. When <code class="vl-code">S = 0</code>, the MUX outputs the precomputed <code class="vl-code">C<sub>in</sub> = 0</code> result; when <code class="vl-code">S = 1</code>, it outputs the <code class="vl-code">C<sub>in</sub> = 1</code> result.
+        </p>
+
+        <div class="theory-diagram-card">
+          <svg viewBox="0 0 540 155" width="500" height="145" role="img" aria-label="2 to 1 Multiplexer Diagram">
+            <g font-family="Inter, Open Sans, sans-serif" font-size="12">
+              <polygon points="210,25 310,45 310,105 210,125" fill="#eaf4fb" stroke="#2b7bba" stroke-width="2.5"/>
+              <text x="260" y="72" text-anchor="middle" font-weight="bold" fill="#1d3557">2:1 MUX</text>
+              <text x="260" y="88" text-anchor="middle" font-size="10" fill="#555">Y = S'·I0 + S·I1</text>
+
+              <line x1="70" y1="50" x2="210" y2="50" stroke="#2b7bba" stroke-width="2"/>
+              <text x="15" y="54" font-weight="bold" fill="#222">I0 (Cin=0)</text>
+              <text x="195" y="45" font-size="11" fill="#2b7bba">0</text>
+
+              <line x1="70" y1="100" x2="210" y2="100" stroke="#2b7bba" stroke-width="2"/>
+              <text x="15" y="104" font-weight="bold" fill="#222">I1 (Cin=1)</text>
+              <text x="195" y="95" font-size="11" fill="#2b7bba">1</text>
+
+              <line x1="260" y1="142" x2="260" y2="115" stroke="#F47721" stroke-width="2.2"/>
+              <text x="260" y="153" text-anchor="middle" font-weight="bold" fill="#F47721">Select S = Actual Carry from Prev Block</text>
+
+              <line x1="310" y1="75" x2="420" y2="75" stroke="#1e8743" stroke-width="2.4"/>
+              <text x="428" y="79" font-weight="bold" fill="#1e8743">Selected Output</text>
+            </g>
+          </svg>
+          <div class="vl-table-wrap" style="max-width:420px;margin:10px auto 0 auto;">
+            <table class="vl-table">
+              <thead><tr><th>Select (S)</th><th>Output (Y)</th><th>Meaning in CSA</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>I<sub>0</sub></td><td>Selects precomputed C<sub>in</sub>=0 branch</td></tr>
+                <tr><td>1</td><td>I<sub>1</sub></td><td>Selects precomputed C<sub>in</sub>=1 branch</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="theory-diagram-caption">Figure 3: 2:1 Multiplexer circuit symbol and truth table.</div>
+          <p class="theory-diagram-explain">
+            <strong>Explanation:</strong> Every bit of a subsequent block needs one 2:1 MUX to select its sum bit, plus one extra 2:1 MUX to select the block's outgoing carry bit.
+          </p>
+        </div>
+
+        <!-- 4.7 -->
+        <h2 class="section-heading">4.7 Block Size Selection</h2>
+        <p>
+          <strong>Block size</strong> is the number of bits grouped into each adder block. There are two ways to partition an <em>N</em>-bit Carry Select Adder:
+        </p>
+        <ul>
+          <li><strong>Uniform Block Sizes:</strong> All blocks use the same bit width wherever possible (for example, <code class="vl-code">4+4+4+4</code> for 16 bits, or <code class="vl-code">5+5+5+1</code> if width is not divisible by 5).</li>
+          <li><strong>Variable (User-Defined) Block Sizes:</strong> Blocks have unequal widths (for example, <code class="vl-code">2+3+5+6</code> or <code class="vl-code">3+3+3+3+4</code> for 16 bits).</li>
+        </ul>
+        <p>
+          <strong>Why the smallest block size is NOT always the fastest:</strong> Making blocks tiny (such as 1-bit or 2-bit blocks everywhere) increases the number of blocks, which forces the carry to pass through more multiplexer stages in series—each adding <code class="vl-code">T<sub>mux</sub></code> delay—while also requiring many extra multiplexers and duplicated Full Adders. Meanwhile, later blocks already have waiting time while earlier blocks finish, so slightly wider later blocks can finish their local addition in parallel at zero extra critical delay!
+        </p>
+
+        <!-- 4.8 -->
+        <h2 class="section-heading">4.8 Delay and Hardware Cost</h2>
+        <p>
+          To compare Ripple Carry and Carry Select Adders fairly, this Virtual Lab uses one consistent educational gate-delay model (configurable inside the Simulation):
+        </p>
+        <div class="equation-box">
+          Default Educational Timing Parameters:<br>
+          &bull; T<sub>FA-carry</sub> = 2 gate-delay units &nbsp;(time for 1 Full Adder to pass its carry)<br>
+          &bull; T<sub>FA-sum</sub> &nbsp; = 3 gate-delay units &nbsp;(time for 1 Full Adder to produce its sum bit)<br>
+          &bull; T<sub>mux</sub> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 1 gate-delay unit &nbsp;&nbsp;(time for a 2:1 MUX to select its output)
+        </div>
+        <p>
+          <em>Note:</em> These values represent theoretical gate-delay units for educational comparison, not physical integrated-circuit measurements in nanoseconds.
+        </p>
+        <ul>
+          <li><strong>Ripple Carry Adder Delay:</strong> Carry propagation delay is <code class="vl-code">N &times; T<sub>FA-carry</sub></code>, and the slowest output (the MSB sum or final carry) arrives at <code class="vl-code">max(N &times; T<sub>FA-carry</sub>, (N &minus; 1) &times; T<sub>FA-carry</sub> + T<sub>FA-sum</sub>)</code>.</li>
+          <li><strong>Carry Select Adder Delay:</strong>
+            <ul>
+              <li>Block 1 carry arrival: <code class="vl-code">T<sub>carry</sub>(1) = b<sub>1</sub> &times; T<sub>FA-carry</sub></code></li>
+              <li>Subsequent Block <em>i &ge; 2</em> carry arrival: <code class="vl-code">T<sub>carry</sub>(i) = max(T<sub>carry</sub>(i &minus; 1), b<sub>i</sub> &times; T<sub>FA-carry</sub>) + T<sub>mux</sub></code></li>
+              <li>Selected sum bit <em>j</em> in block <em>i &ge; 2</em> arrives at: <code class="vl-code">max(T<sub>carry</sub>(i &minus; 1), j &times; T<sub>FA-carry</sub> + T<sub>FA-sum</sub>) + T<sub>mux</sub></code></li>
+              <li>The <strong>Critical Path Delay</strong> is the maximum arrival time across all output sum bits and the final carry-out.</li>
+            </ul>
+          </li>
+          <li><strong>Hardware Cost Accounting Convention:</strong> Because Block 1 (width <code class="vl-code">b<sub>1</sub></code>) is not duplicated while every remaining bit (<code class="vl-code">N &minus; b<sub>1</sub></code>) uses two Full Adders plus sum &amp; block-carry MUXes:
+            <div class="equation-box">
+              Full Adders (FA) = b<sub>1</sub> + 2(N &minus; b<sub>1</sub>)<br>
+              2:1 Multiplexers (MUX) = (N &minus; b<sub>1</sub>) + (Number of Blocks &minus; 1)
+            </div>
+          </li>
+        </ul>
+
+        <!-- 4.9 -->
+        <h2 class="section-heading">4.9 Advantages and Limitations</h2>
+        <div class="vl-table-wrap">
+          <table class="vl-table text-left-cells">
+            <thead>
+              <tr><th>Comparison Criterion</th><th>Ripple Carry Adder (RCA)</th><th>Carry Select Adder (CSA)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Addition Speed / Delay</strong></td><td>Slow for wide words; scales linearly as <em>O(N)</em></td><td>Much faster; parallel block computation cuts carry wait time</td></tr>
+              <tr><td><strong>Hardware Cost (FAs)</strong></td><td><em>N</em> Full Adders (minimal)</td><td><em>b<sub>1</sub> + 2(N &minus; b<sub>1</sub>)</em> Full Adders (nearly double for large N)</td></tr>
+              <tr><td><strong>Multiplexers Needed</strong></td><td>0</td><td><em>(N &minus; b<sub>1</sub>) + (Blocks &minus; 1)</em> 2:1 MUXes</td></tr>
+              <tr><td><strong>Silicon Area &amp; Power</strong></td><td>Low area, low power consumption</td><td>Higher silicon area and power due to speculative duplicate blocks</td></tr>
+              <tr><td><strong>Design Trade-Off</strong></td><td>Favors minimal area over speed</td><td>Trades extra hardware area for significantly lower propagation delay</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.10 -->
+        <h2 class="section-heading">4.10 Real-World Applications</h2>
+        <ul>
+          <li><strong>Arithmetic Logic Units (ALUs):</strong> Fast integer addition and subtraction inside modern CPU cores.</li>
+          <li><strong>High-Speed Processors:</strong> Memory address generation and critical pipeline execution stages.</li>
+          <li><strong>Digital Signal Processors (DSPs):</strong> Real-time audio, image, and communications filtering.</li>
+          <li><strong>High-Speed Arithmetic Circuits:</strong> Final carry-merge stages in parallel multipliers and cryptographic units.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="vlabs-footer">
+    <div class="vlabs-footer-cols">
+      <div class="vlabs-footer-col">
+        <span class="vlabs-footer-sect-name">Community Links</span>
+        <a href="https://www.sakshat.ac.in/" target="_blank" rel="noopener noreferrer">Sakshat Portal</a>
+        <a href="http://outreach.vlabs.ac.in/" target="_blank" rel="noopener noreferrer">Outreach Portal</a>
+        <a href="https://vlab.co.in/faq" target="_blank" rel="noopener noreferrer">FAQ: Virtual Labs</a>
+      </div>
+      <div class="vlabs-footer-col">
+        <span class="vlabs-footer-sect-name">Contact Us</span>
+        <span>Phone: General Information: 011-26582050</span>
+        <span>Email: support@vlabs.ac.in</span>
+      </div>
+      <div class="vlabs-footer-col">
+        <span class="vlabs-footer-sect-name">Follow Us</span>
+        <div class="social-links">
+          <a style="background:#55acee;" href="https://twitter.com/TheVirtualLabs" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.38 8.59 8.59 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.3 3.9A12.15 12.15 0 0 1 3 4.8a4.28 4.28 0 0 0 1.32 5.71 4.24 4.24 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.97A8.59 8.59 0 0 1 2 19.54 12.12 12.12 0 0 0 8.56 21.5c7.88 0 12.2-6.53 12.2-12.2l-.01-.56A8.72 8.72 0 0 0 22.46 6z"/></svg>
+          </a>
+          <a style="background:#3b5998;" href="https://www.facebook.com/Virtual-Labs-IIT-Delhi-301510159983871/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z"/></svg>
+          </a>
+          <a style="background:#e52d27;" href="https://www.youtube.com/watch?v=asxRaOgk6a0" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45A2.75 2.75 0 0 0 2.42 7.2 28.9 28.9 0 0 0 2 12a28.9 28.9 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94c1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94A28.9 28.9 0 0 0 22 12a28.9 28.9 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
+          </a>
+          <a style="background:#2867B2;" href="https://in.linkedin.com/in/virtual-labs-008ba9136" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.44 13.02c0-3.04-1.62-4.46-3.78-4.46a3.27 3.27 0 0 0-2.97 1.63V8.5H10.3c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.9a2.08 2.08 0 0 1 1.95-1.39c1.38 0 1.93 1.05 1.93 2.59v5.84h3.38l-.02-6.48Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="vlabs-footer-bottom">
+      <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank" rel="noopener noreferrer">AGPL 3.0</a>
+      &nbsp;&amp;&nbsp;
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons (CC BY-NC-SA 4.0)</a>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

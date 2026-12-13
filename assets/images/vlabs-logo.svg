@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 82" width="160" height="55" role="img" aria-label="Virtual Labs - An MoE Govt of India Initiative">
+  <rect width="240" height="82" fill="#ffffff"/>
+  <!-- Blue bracket / frame around flask icon -->
+  <path d="M12 10 H62 V56 H12 Z" fill="none" stroke="#438DBD" stroke-width="2.5" rx="3"/>
+  <!-- Green conical flask & gears -->
+  <g transform="translate(18,12)">
+    <!-- Flask neck and body -->
+    <path d="M14 4 H24 V16 L36 38 C37 40 35.5 42 33 42 H5 C2.5 42 1 40 2 38 L14 16 Z" fill="#82C341" stroke="#3c7d1a" stroke-width="1.5"/>
+    <!-- Liquid shine / bubbles -->
+    <circle cx="15" cy="30" r="2.8" fill="#ffffff" opacity="0.85"/>
+    <circle cx="22" cy="34" r="2" fill="#ffffff" opacity="0.85"/>
+    <circle cx="19" cy="24" r="1.5" fill="#ffffff" opacity="0.85"/>
+    <!-- Small gear accent -->
+    <circle cx="31" cy="14" r="6" fill="none" stroke="#438DBD" stroke-width="2" stroke-dasharray="3 2"/>
+    <circle cx="31" cy="14" r="2.2" fill="#438DBD"/>
+  </g>
+  <!-- Virtual Labs Wordmark -->
+  <text x="72" y="34" font-family="Raleway, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" fill="#438DBD">Virtual</text>
+  <text x="72" y="57" font-family="Raleway, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="300" fill="#888888" letter-spacing="1">Labs</text>
+  <!-- Bottom rule and tagline -->
+  <line x1="12" y1="64" x2="178" y2="64" stroke="#438DBD" stroke-width="2"/>
+  <text x="95" y="76" text-anchor="middle" font-family="'Open Sans', Arial, sans-serif" font-size="8.5" fill="#555555">An MoE Govt of India Initiative</text>
+</svg>
